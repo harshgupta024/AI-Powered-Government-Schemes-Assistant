@@ -1,78 +1,119 @@
-﻿# 🇮🇳 BharatAssist AI – Smart Government Scheme Discovery Platform
+﻿<h1 align="center">🇮🇳 BharatAssist AI — AI-Powered Government Schemes Assistant</h1>
 
-> **AI-powered platform that helps Indian citizens discover and apply for government schemes in seconds using voice, documents, and AI.**
+<p align="center">
+  <strong>Full-stack AI platform helping Indian citizens discover, verify eligibility for, and apply to government welfare schemes using voice, documents, and an ML safety guard.</strong>
+</p>
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Python-green)](https://fastapi.tiangolo.com)
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+<p align="center">
+  <a href="https://github.com/harshgupta024/AI-Powered-Government-Schemes-Assistant/actions/workflows/ci.yml">
+    <img src="https://github.com/harshgupta024/AI-Powered-Government-Schemes-Assistant/actions/workflows/ci.yml/badge.svg" alt="CI" />
+  </a>
+  <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/FastAPI-Python%203.11-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/scikit--learn-ML%20Safety%20Guard-F7931E?logo=scikit-learn&logoColor=white" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white" alt="Docker" />
+</p>
 
 ---
 
-## 🚀 What It Does
+## 📌 Overview
 
-BharatAssist AI is a course project combining **4 core AI innovations**:
+**BharatAssist AI** combines rule-based eligibility matching, multilingual voice interaction, document OCR extraction, interactive data visualizations, automated PDF application generation, and an in-house **ML Safety & Language Guard** trained on [IndicGuard](https://huggingface.co/datasets/l3cube-pune/IndicGuard).
+
+### Core Modules
 
 | Feature | Description |
 |---|---|
-| **SchemeMatch AI** | Reverse eligibility engine — tell us who you are, we find what you qualify for |
-| **VoiceScheme AI** | Speak in Hindi, English or Hinglish — AI understands and responds in voice |
-| **VisualScheme AI** | Infographic dashboards, comparison charts, payment timelines |
-| **FormFriend AI** | Auto-fills government forms and generates a pre-filled PDF |
+| **SchemeMatch AI** | Reverse eligibility engine — matches user demographics, income, state, occupation, and category against government schemes with criterion-by-criterion scoring |
+| **VoiceScheme AI** | Multilingual voice and chat assistant supporting Hindi, English, and Hinglish queries via Web Speech API and FastAPI inference |
+| **VisualScheme AI** | Interactive dashboards, comparison charts, and benefit breakdowns powered by Recharts |
+| **FormFriend AI** | Pre-fills government scheme application forms and exports downloadable PDFs via jsPDF / ReportLab |
+| **ML Safety Guard** | Dual Linear SVM pipeline (character 2–4 gram TF-IDF) for 12-language detection (`99.86%` test accuracy) and prompt safety moderation (`allow` / `review` / `block`) |
 
 ---
 
-## 📸 Features
+## 🛠️ Tech Stack
 
-- ✅ Matches user profile against **8+ government schemes** (PM-KISAN, Ayushman Bharat, KCC, etc.)
-- 🎤 Voice input using Web Speech API (Hindi/English/Hinglish)
-- 📄 Document OCR simulation (Aadhaar, income certificate)
-- 📊 Beautiful charts via Recharts (bar, pie, radar, line)
-- 📝 jsPDF-based form generation with professional layout
-- 🔗 Direct links to official scheme portals
-- 📱 Fully responsive dark UI with glassmorphism design
-- 🌐 Multilingual labels (Hindi + English throughout)
+<p>
+  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,python,fastapi,sklearn,docker,githubactions" alt="Tech Stack" />
+</p>
+
+### Frontend (`frontend/`)
+- **Next.js 16** (App Router) & **React 19** with **TypeScript**
+- **Tailwind CSS v4** — responsive dark glassmorphism UI
+- **Framer Motion** — UI transitions and animations
+- **Recharts** — eligibility & benefit analytics charts
+- **jsPDF** & **html2canvas** — client-side PDF form export and shareable snapshots
+- **Web Speech API** — browser-native speech recognition and text-to-speech
+
+### Backend (`backend/`)
+- **FastAPI** & **Pydantic** (Python 3.11) — REST API with Swagger UI (`/docs`)
+- **Tesseract (`pytesseract`)** & **Pillow** — document OCR profile extraction
+- **SpeechRecognition** & **pydub** — audio transcription endpoint
+- **ReportLab** — server-side PDF application generation
+- **scikit-learn** — runtime inference for the ML language & safety guard
+
+### Machine Learning (`ml/`)
+- **scikit-learn**, **pandas**, **numpy**, **TensorFlow/Keras** — training and benchmarking 5 classical models + 2 Keras neural networks (MLP & char-CNN)
+- **Dataset:** [IndicGuard](https://huggingface.co/datasets/l3cube-pune/IndicGuard) (L3Cube Pune, CC-BY-4.0) + curated in-domain government-scheme prompts (`ml/data/domain/`)
+- **Notebooks & Reports:** reproducible EDA, model comparison, and deep learning evaluation in `ml/notebooks/` and `ml/reports/`
 
 ---
 
-## 🎯 Live Routes
+## 🎯 Application Routes & API Endpoints
 
+### Frontend Routes
 | Route | Description |
 |---|---|
-| `/` | Landing page with hero and feature sections |
-| `/onboard` | User onboarding — voice, text, or document upload |
-| `/dashboard` | Eligibility dashboard with all results |
-| `/schemes` | Browse all schemes with filters |
-| `/voice` | VoiceScheme AI chatbot |
-| `/visual` | VisualScheme AI charts |
-| `/form` | FormFriend AI – auto-fill and download |
+| `/` | Landing page and platform overview |
+| `/onboard` | Citizen onboarding via form, voice, or document upload |
+| `/dashboard` | Personalized eligibility results and match scores |
+| `/schemes` | Searchable, filterable government schemes catalogue |
+| `/voice` | VoiceScheme AI multilingual conversational assistant |
+| `/visual` | VisualScheme AI charts and benefit analytics |
+| `/demo-comparisons` | Side-by-side scheme comparison view |
+| `/form` | FormFriend AI auto-filled application & PDF export |
+
+### Backend Endpoints
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/health` | Service health check |
+| `GET` | `/schemes` | List all government schemes |
+| `POST` | `/schemes/match` | Match user profile to eligible schemes |
+| `POST` | `/profile/extract` | Extract profile fields from uploaded documents via OCR |
+| `POST` | `/voice/transcribe` | Transcribe uploaded audio to text |
+| `POST` | `/voice/respond` | Generate scheme assistant response (moderated by ML Safety Guard) |
+| `POST` | `/form/generate` | Generate a pre-filled PDF application |
+| `POST` | `/moderate` | Run ML safety classification (`allow` / `review` / `block`) |
+| `POST` | `/detect-language` | Detect input language across 12 Indian languages |
 
 ---
 
-## 🛠 Tech Stack
+## 🏛️ Scheme Coverage
 
-### Frontend
-- **Next.js 14** (App Router, TypeScript)
-- **TailwindCSS** – custom dark theme with glassmorphism
-- **Framer Motion** – animations
-- **Recharts** – data visualizations
-- **jsPDF** – PDF generation
-- **html2canvas** – shareable screenshot
-- **Web Speech API** – browser-native voice recognition & TTS
-
-### Backend
-- **FastAPI** (Python) – REST API
-- **Pydantic** – data validation
-- **EasyOCR / Tesseract** – document OCR *(production)*
-- **OpenAI Whisper** – voice transcription *(production)*
-- **GPT-4 / Claude** – AI responses *(production)*
-- **PostgreSQL** – database *(production)*
+| Scheme | Category | Benefit |
+|---|---|---|
+| **PM-KISAN** | Agriculture | ₹6,000 / year |
+| **Ayushman Bharat (PM-JAY)** | Health | ₹5 Lakh / year health cover |
+| **Kisan Credit Card (KCC)** | Agriculture | Up to ₹3 Lakh credit |
+| **PM Vishwakarma** | Skill & Artisans | Training, ₹15,000 toolkit & collateral-free loan |
+| **National Scholarship Portal (NSP)** | Education | Up to ₹75,000 / year |
+| **TN BC Scholarship** | Education | ₹12,000 / year |
+| **Pradhan Mantri Awas Yojana (PMAY)** | Housing | Up to ₹2.5 Lakh subsidy |
+| **Sukanya Samriddhi Yojana** | Women & Child | 8.2% interest savings scheme |
 
 ---
 
 ## ⚡ Quick Start
 
-### Frontend (Demo — no API keys needed)
+### 1. Clone the Repository
+```bash
+git clone https://github.com/harshgupta024/AI-Powered-Government-Schemes-Assistant.git
+cd AI-Powered-Government-Schemes-Assistant
+```
 
+### 2. Frontend (Next.js)
 ```bash
 cd frontend
 npm install
@@ -80,123 +121,61 @@ npm run dev
 ```
 Open **http://localhost:3000**
 
-### Backend (Optional)
+*(Optional)* Configure `frontend/.env.local`:
+```env
+NEXT_PUBLIC_BACKEND_URL=http://localhost:8000
+```
 
+### 3. Backend (FastAPI + ML Safety Guard)
 ```bash
 cd backend
 python -m venv venv
-venv\Scripts\activate    # Windows
+venv\Scripts\activate      # Windows
+# source venv/bin/activate # Linux/macOS
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
-API docs at **http://localhost:8000/docs**
+Interactive API docs: **http://localhost:8000/docs**
 
----
-
-## 🔑 Environment Variables
-
-Copy `.env.example` to `.env.local` in `/frontend`:
-
+### 4. Docker (Backend)
 ```bash
-cp frontend/.env.example frontend/.env.local
+docker build -t bharatassist-backend .
+docker run -p 8000:8000 bharatassist-backend
 ```
 
-```env
-# Optional – AI features work in demo mode without these
-OPENAI_API_KEY=sk-...
-NEXT_PUBLIC_BACKEND_URL=http://localhost:8000
-FIREBASE_API_KEY=...
-```
-
----
-
-## 🏛 Scheme Database
-
-| Scheme | Category | Benefit |
-|---|---|---|
-| PM-KISAN | Agriculture | ₹6,000/yr |
-| Ayushman Bharat | Health | ₹5L/yr |
-| Kisan Credit Card | Agriculture | ₹3L loan |
-| PM Vishwakarma | Skill | ₹3.15L |
-| National Scholarship | Education | ₹75K/yr |
-| TN BC Scholarship | Education | ₹12K/yr |
-| PMAY | Housing | ₹2.5L |
-| Sukanya Samriddhi | Women | 8.2% interest |
-
----
-
-## 🎯 How the Eligibility Engine Works
-
-```
-User Profile (age, income, state, occupation, category)
-         ↓
- Rule-Based Matcher (per scheme)
-         ↓
-  Score = met_criteria / total_criteria × 100
-         ↓
-  100% → ELIGIBLE
-  60-99% → ALMOST ELIGIBLE  
-  <60% → NOT ELIGIBLE
-```
-
----
-
-## 🚢 Deployment
-
-### Vercel (Frontend)
+### 5. Run Tests
 ```bash
-cd frontend
-npx vercel --prod
-```
-
-### Railway / Render (Backend)
-```bash
-# Set environment variables in dashboard
-uvicorn main:app --host 0.0.0.0 --port $PORT
-```
-
-### Docker
-```bash
-docker-compose up --build
-```
-
----
-
-## 🤝 Team
-
-Built as a **course project** with ❤️ for 140 crore Indians.
-
----
-
-## 📄 License
-
-MIT License — Free to use, modify, and distribute.
-
----
-
-## 🛡️ ML Safety Guard (course project: 21CSE746P)
-
-Every voice-chat message is checked by two machine-learning models before BharatAssist answers:
-
-| Model | Task | Result (test set) |
-|---|---|---|
-| Linear SVM, char 2–4 gram TF-IDF | language detection, 12 Indian languages | 99.86 % accuracy |
-| Linear SVM, char 2–4 gram TF-IDF | safe / unsafe message | macro-F1 0.725 |
-
-* **Dataset:** [IndicGuard](https://huggingface.co/datasets/l3cube-pune/IndicGuard) (L3Cube Pune, CC-BY-4.0) – 1.29 M human-labelled prompts in 12 languages, plus in-domain scheme questions.
-* **Policy:** `allow` → normal answer, `review` → answered and flagged, `block` → polite refusal.
-* **Backend endpoints:** `POST /moderate`, `POST /detect-language`; `/voice/respond` also runs the guard.
-* **ML work:** everything is in [`ml/`](ml/) – data cleaning, 5 classical models + 2 Keras networks compared, notebooks `01`–`03`, trained models in `ml/models/`. See [`ml/README.md`](ml/README.md).
-
-```bash
-# backend (needs scikit-learn for the guard)
+# Backend safety guard tests
 cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
 pytest -q test_safety_guard.py
 
-# ML tests
+# ML package unit tests
 cd ../ml
 pip install -r requirements-dev.txt
 pytest -q
 ```
+
+---
+
+## 📂 Project Structure
+
+```text
+AI-Powered-Government-Schemes-Assistant/
+├── .github/workflows/ci.yml   # GitHub Actions CI (backend, ML tests, Docker, frontend build)
+├── backend/                   # FastAPI application, schemes data, and safety guard runtime
+├── frontend/                  # Next.js 16 + TypeScript + Tailwind CSS v4 web app
+├── ml/                        # Data pipelines, training scripts, notebooks, tests, and trained models
+├── Dockerfile                 # Container image for FastAPI backend + ML guard
+└── README.md
+```
+
+---
+
+## 👨‍💻 Author
+
+**Harsh Gupta** ([@harshgupta024](https://github.com/harshgupta024))  
+*M.Tech CSE Student at SRM Institute of Science and Technology*  
+*Full Stack Software Engineer | Data Science Enthusiast | AI & Cloud Developer*
+
+- Built as part of the **21CSE746P** ML & Full-Stack coursework project.
+- Explore more projects on GitHub: [github.com/harshgupta024](https://github.com/harshgupta024)
