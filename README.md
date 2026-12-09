@@ -170,12 +170,3 @@ AI-Powered-Government-Schemes-Assistant/
 ```
 
 ---
-
-## 👨‍💻 Author
-
-**Harsh Gupta** ([@harshgupta024](https://github.com/harshgupta024))  
-*M.Tech CSE Student at SRM Institute of Science and Technology*  
-*Full Stack Software Engineer | Data Science Enthusiast | AI & Cloud Developer*
-
-- Built as part of the **21CSE746P** ML & Full-Stack coursework project.
-- Explore more projects on GitHub: [github.com/harshgupta024](https://github.com/harshgupta024)
